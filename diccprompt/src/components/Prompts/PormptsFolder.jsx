@@ -1,48 +1,72 @@
+import { useState } from 'react';
 import Folder from "../Folder";
+import { getFolders, createFolder, saveToLocalStorage} from '../../store';
 
-const folderData = [
-    {
-        folderName:"Común",
-        amountOfPrompts:5,
-        lastModified:new Date().toISOString()
-    },
-    {
-        folderName:"Universidad",
-        amountOfPrompts:15,
-        lastModified:new Date().toISOString()
-    },
-    {
-        folderName:"Trabajo",
-        amountOfPrompts:95,
-        lastModified:new Date().toISOString()
-    },
-    {
-        folderName:"Iglesia",
-        amountOfPrompts:45,
-        lastModified:new Date().toISOString()
-    },
-     {
-        folderName:"Amigos",
-        amountOfPrompts:5,
-        lastModified:new Date().toISOString()
-    },
-]
-;
+// const folderData = [
+//     {
+//         folderName:"Común",
+//         amountOfPrompts:5,
+//         lastModified:new Date().toISOString()
+//     },
+//     {
+//         folderName:"Universidad",
+//         amountOfPrompts:15,
+//         lastModified:new Date().toISOString()
+//     },
+//     {
+//         folderName:"Trabajo",
+//         amountOfPrompts:95,
+//         lastModified:new Date().toISOString()
+//     },
+//     {
+//         folderName:"Iglesia",
+//         amountOfPrompts:45,
+//         lastModified:new Date().toISOString()
+//     },
+//      {
+//         folderName:"Amigos",
+//         amountOfPrompts:5,
+//         lastModified:new Date().toISOString()
+//     },
+// ]
+// ;
 
 const PromptsFolder = ()=>{
+    const [folders, setFolders] = useState(getFolders());
+    const [folderName, setFolderName] = useState("");
     return(
         <>
             <h2>Prompts Folder</h2>
+            <section>
+                <input type="text"
+                    name="folderName"
+                    value={folderName}
+                    onChange={(e)=>setFolderName(e.target.value)}
+                />
+                <button onClick={
+                    (e)=>{
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if(!(/^\s*$/.test(folderName))){
+                            createFolder(folderName);
+                            saveToLocalStorage();
+                            setFolders(getFolders());
+                        }
+                    }
+                }>
+                    +
+                </button>
+            </section>
             <section className="flex flex-wrap gap-4">
                 {
-                    folderData.map(
+                    folders.map(
                         (folder) => {
                             return (
                                 <Folder
-                                    key={folder.folderName}
-                                    folderName={folder.folderName}
-                                    amountOfPrompts={folder.amountOfPrompts}
-                                    lastModified={folder.lastModified}
+                                    key={folder.name}
+                                    folderName={folder.name}
+                                    amountOfPrompts={folder.prompts.length}
+                                    lastModified={folder.updated}
                                 />
                             )
                         }

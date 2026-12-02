@@ -1,4 +1,4 @@
-const diccPrompts = {
+let diccPrompts = {
     folders: [],
     lastSync: null
 }
@@ -40,6 +40,7 @@ function getFolders() {
 }
 
 function createFolder(folder) {
+    console.log("Create Folder Invocked:", folder);
     const tmpFolder = diccPrompts.folders.find(fld=>fld.name===folder);
     if (!tmpFolder) {
         diccPrompts.folders.push(
@@ -92,7 +93,7 @@ function getPromptsFromFolder(folder) {
     return [];
 }
 
-export default {
+export {
     saveToLocalStorage,
     loadFromLocalStorage,
     getFolders,
