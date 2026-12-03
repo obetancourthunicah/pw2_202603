@@ -37,13 +37,19 @@ const PromptsFolder = ()=>{
     return(
         <>
             <h2>Prompts Folder</h2>
-            <section>
-                <input type="text"
+            <section className="folder-create">
+                <input
+                    type="text"
                     name="folderName"
                     value={folderName}
-                    onChange={(e)=>setFolderName(e.target.value)}
+                    placeholder="Folder name"
+                    aria-label="Folder name"
+                    onChange={(e)=>{setFolderName(e.target.value)}}
                 />
-                <button onClick={
+                <button
+                    type="button"
+                    aria-label="Create folder"
+                    onClick={
                     (e)=>{
                         e.preventDefault();
                         e.stopPropagation();
@@ -51,6 +57,7 @@ const PromptsFolder = ()=>{
                             createFolder(folderName);
                             saveToLocalStorage();
                             setFolders(getFolders());
+                            setFolderName("");
                         }
                     }
                 }>

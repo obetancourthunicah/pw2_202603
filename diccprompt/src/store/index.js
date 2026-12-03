@@ -21,7 +21,7 @@ const promptTemplate = {
 const LOCALSTORAGEKEY = "diccpromptsdata";
 
 function saveToLocalStorage(){
-    diccPrompts.lastSync = new Date();
+    diccPrompts.lastSync = (new Date()).toISOString();
     window.localStorage.setItem(
         LOCALSTORAGEKEY,
         JSON.stringify(diccPrompts)
@@ -36,7 +36,7 @@ function loadFromLocalStorage(){
 }
 
 function getFolders() {
-    return diccPrompts.folders;
+    return [...diccPrompts.folders];
 }
 
 function createFolder(folder) {
@@ -47,8 +47,8 @@ function createFolder(folder) {
             {
                 ...folderTemplate,
                 name: folder,
-                created: new Date(),
-                updated: new Date()
+                created: (new Date()).toISOString(),
+                updated: (new Date()).toISOString()
             }
         )
     }
@@ -80,7 +80,7 @@ function savePromptQuieried(folder, alias) {
     if( tmpFolder ) {
         const tmpPrompt = tmpFolder.prompts.find(prt => prt.alias === alias);
         if (tmpPrompt) {
-            tmpPrompt.queried.push(new Date());
+            tmpPrompt.queried.push((new Date()).toISOString());
         }
     }
 }
